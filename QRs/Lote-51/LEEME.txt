@@ -1,0 +1,9 @@
+Lote completo de 51 QR dinámicos sin activar
+
+Incluye los 20 códigos originales y los 31 nuevos. Cada QR apunta a https://qr-generator-swart-phi.vercel.app/r/<código>.
+
+Impresión: abre Imprimir-51-QR.html e imprime en A4, escala 100 %.
+
+Activación: en la aplicación, abre QR dinámico, introduce la clave de administración, pega la URL del cliente, introduce el código impreso y guarda.
+
+El CSV relaciona cada código con su URL. Conserva este listado para activar los QR vendidos.
