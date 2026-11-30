@@ -22,6 +22,30 @@
 
         <div class="fields" id="fields"></div>
 
+        <details class="placeFinder" id="placeFinder">
+          <summary>Buscar Place ID de un comercio</summary>
+          <p class="hint">Si el buscador integrado no centra el mapa en tu zona, indica el comercio y comparte tu ubicación para abrir una búsqueda de Google Maps cercana. También puedes buscar por nombre y ciudad en el panel inferior.</p>
+          <label for="placeSearch">Comercio y localidad
+            <input id="placeSearch" type="text" placeholder="Ej. Café Sol, Madrid" autocomplete="off">
+          </label>
+          <div class="actions">
+            <button id="placeLocate" type="button">Usar mi ubicación</button>
+            <a class="buttonLink" id="placeMapsSearch" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" hidden>Buscar en Google Maps</a>
+          </div>
+          <p class="hint" id="placeStatus" role="status" aria-live="polite"></p>
+          <div class="placeMapWrap">
+            <gmp-map id="placeMap" center="40.4168,-3.7038" zoom="12" map-id="DEMO_MAP_ID">
+              <gmp-place-autocomplete id="placeAutocomplete" slot="control-inline-start-block-start"></gmp-place-autocomplete>
+              <div id="infowindow-content">
+                <strong id="place-name"></strong><br>
+                <span id="place-address"></span><br>
+                <strong>Place ID:</strong> <code id="place-id"></code>
+              </div>
+            </gmp-map>
+          </div>
+          <p class="hint" id="placeMapStatus" role="status" aria-live="polite">Cargando el buscador de Google…</p>
+        </details>
+
         <section class="adv dynamic" id="dynamicPanel" aria-labelledby="dynamicHeading">
           <h2 id="dynamicHeading">QR dinámico (solo enlaces web)</h2>
           <label>URL de destino
@@ -75,6 +99,7 @@
 
   <script src="vendor/qrcode.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="placefinder.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

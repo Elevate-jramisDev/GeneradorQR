@@ -2,6 +2,12 @@
 
 Generador de QR con exportación de PNG/SVG. Los QR estáticos se generan en el navegador. Los QR dinámicos usan funciones de Vercel y Redis de Upstash. Un QR impreso apunta a `/r/<id>`; mientras no tenga destino asignado, se muestra la página `/activar/<id>`.
 
+## Buscar un Place ID
+
+En el generador, despliega **Buscar Place ID de un comercio**, busca el negocio y selecciona el resultado para ver su Place ID en el mapa. El botón de ubicación centra las sugerencias cerca de ti.
+
+Para activar el mapa en Vercel, configura `GOOGLE_MAPS_API_KEY` como variable de entorno y vuelve a desplegar. La clave debe tener habilitadas **Maps JavaScript API** y **Places API (New)**, y restringirse por sitios web HTTP referrer a los dominios del proyecto (incluido localhost si procede). Google Maps requiere una cuenta de facturación. En local, sirve también la función `/api/maps-config` mediante Vercel Functions.
+
 ## QR dinámicos
 
 En la pestaña **Texto / URL**, abre **QR dinámico**, introduce una URL `https://` o `http://` y pulsa **Crear QR dinámico**. El código apunta a `/r/<id>`; puedes cambiar su URL con **Editar** y el QR impreso seguirá siendo el mismo. La clave permite administrar todos los QR dinámicos del proyecto. Para activar un QR ya impreso, introduce su código en **Código del QR** y guarda su URL de destino.
