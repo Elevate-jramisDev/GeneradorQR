@@ -55,6 +55,9 @@ gmp-place-autocomplete { margin: 10px; max-width: min(460px, calc(100vw - 80px))
 #infowindow-content { display: none; }
 gmp-map #infowindow-content { display: inline; }
 #place-id { overflow-wrap: anywhere; user-select: all; }
+.placeResult { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.placeResult[hidden] { display: none; }
+.placeResult input[readonly] { user-select: all; }
 .placeFinder a { color: var(--accent); }
 label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 input[type="text"], input[type="email"], input[type="tel"], input[type="url"],

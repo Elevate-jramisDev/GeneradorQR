@@ -44,6 +44,16 @@
             </gmp-map>
           </div>
           <p class="hint" id="placeMapStatus" role="status" aria-live="polite">Cargando el buscador de Google…</p>
+          <section id="placeResult" class="placeResult" aria-live="polite" hidden>
+            <label>Place ID copiado al portapapeles
+              <input id="placeIdValue" type="text" readonly>
+            </label>
+            <div class="actions">
+              <button id="copyPlaceId" type="button">Copiar Place ID</button>
+              <a id="reviewUrl" class="buttonLink" target="_blank" rel="noopener noreferrer">Abrir enlace para reseña</a>
+              <button id="copyReviewUrl" type="button">Copiar enlace de reseña</button>
+            </div>
+          </section>
         </details>
 
         <section class="adv dynamic" id="dynamicPanel" aria-labelledby="dynamicHeading">

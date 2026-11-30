@@ -4,7 +4,7 @@ Generador de QR con exportación de PNG/SVG. Los QR estáticos se generan en el 
 
 ## Buscar un Place ID
 
-En el generador, despliega **Buscar Place ID de un comercio**, busca el negocio y selecciona el resultado para ver su Place ID en el mapa. El botón de ubicación centra las sugerencias cerca de ti.
+En el generador, despliega **Buscar Place ID de un comercio**, busca el negocio y selecciona el resultado. La página copia el Place ID automáticamente si el navegador lo permite y genera un enlace directo para escribir una reseña; ambos tienen botones de copia manual.
 
 Para activar el mapa en Vercel, configura `GOOGLE_MAPS_API_KEY` como variable de entorno y vuelve a desplegar. La clave debe tener habilitadas **Maps JavaScript API** y **Places API (New)**, y restringirse por sitios web HTTP referrer a los dominios del proyecto (incluido localhost si procede). Google Maps requiere una cuenta de facturación. En local, sirve también la función `/api/maps-config` mediante Vercel Functions.
 

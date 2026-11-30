@@ -8,6 +8,9 @@
   const mapStatus = document.getElementById('placeMapStatus');
   const mapElement = document.getElementById('placeMap');
   const autocomplete = document.getElementById('placeAutocomplete');
+  const placeResult = document.getElementById('placeResult');
+  const placeIdValue = document.getElementById('placeIdValue');
+  const reviewUrl = document.getElementById('reviewUrl');
   let map;
 
   function setStatus(message) { mapStatus.textContent = message; }
@@ -33,8 +36,12 @@
       autocomplete.addEventListener('gmp-select', async ({ placePrediction }) => {
         infoWindow.close();
         const place = placePrediction.toPlace();
+        const selectedId = place.id || placePrediction.placeId;
+        const autoCopy = selectedId && navigator.clipboard?.writeText
+          ? navigator.clipboard.writeText(selectedId).then(() => true).catch(() => false)
+          : Promise.resolve(false);
         try {
-          await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location', 'id'] });
+          await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location', 'id', 'googleMapsLinks'] });
           if (!place.location) return setStatus('Google no devolvió la ubicación de este resultado.');
           if (place.viewport) map.fitBounds(place.viewport);
           else { map.setCenter(place.location); map.setZoom(17); }
@@ -42,7 +49,15 @@
           document.getElementById('place-name').textContent = place.displayName || '';
           document.getElementById('place-id').textContent = place.id || '';
           document.getElementById('place-address').textContent = place.formattedAddress || '';
-          setStatus('Place ID encontrado. Selecciona y copia el identificador mostrado en el mapa.');
+          placeIdValue.value = place.id || selectedId || '';
+          reviewUrl.href = place.googleMapsLinks?.writeAReviewUri
+            || `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeIdValue.value)}`;
+          reviewUrl.textContent = 'Abrir enlace para reseña';
+          placeResult.hidden = false;
+          if (!await autoCopy && placeIdValue.value && navigator.clipboard?.writeText) {
+            try { await navigator.clipboard.writeText(placeIdValue.value); } catch { /* El botón de copia queda disponible. */ }
+          }
+          setStatus('Place ID encontrado. Se ha copiado automáticamente si el navegador lo permite; el enlace directo para reseña está debajo del mapa.');
           infoWindow.open(map, marker);
         } catch (error) {
           setStatus('No se pudieron cargar los datos del comercio. Comprueba la clave y las APIs de Google Maps.');
@@ -54,6 +69,17 @@
     }
   }
   window.initPlaceFinder = initPlaceFinder;
+
+  async function copyText(value, successMessage) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setStatus(successMessage);
+    } catch {
+      setStatus('El navegador bloqueó la copia automática. Selecciona el texto y cópialo manualmente.');
+    }
+  }
+  document.getElementById('copyPlaceId').addEventListener('click', () => copyText(placeIdValue.value, 'Place ID copiado.'));
+  document.getElementById('copyReviewUrl').addEventListener('click', () => copyText(reviewUrl.href, 'Enlace de reseña copiado.'));
 
   locate.addEventListener('click', () => {
     if (!navigator.geolocation) {
