@@ -7,11 +7,13 @@
   const status = document.getElementById('placeStatus');
   const mapStatus = document.getElementById('placeMapStatus');
   const mapElement = document.getElementById('placeMap');
+  const placeFinder = document.getElementById('placeFinder');
   const autocomplete = document.getElementById('placeAutocomplete');
   const placeResult = document.getElementById('placeResult');
   const placeIdValue = document.getElementById('placeIdValue');
   const reviewUrl = document.getElementById('reviewUrl');
   let map;
+  let mapsLoadStarted = false;
 
   function setStatus(message) { mapStatus.textContent = message; }
 
@@ -103,15 +105,19 @@
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   });
 
-  fetch('/api/maps-config')
-    .then((response) => response.ok ? response.json() : Promise.reject())
-    .then(({ key }) => {
-      if (!key) throw new Error('Missing API key');
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&loading=async&callback=initPlaceFinder&v=weekly`;
-      script.async = true;
-      script.onerror = () => setStatus('Google Maps no pudo cargar. Comprueba la clave de API y su configuración.');
-      document.head.appendChild(script);
-    })
-    .catch(() => setStatus('Falta configurar GOOGLE_MAPS_API_KEY para activar el mapa y la búsqueda de Place ID.'));
+  placeFinder.addEventListener('toggle', () => {
+    if (!placeFinder.open || mapsLoadStarted) return;
+    mapsLoadStarted = true;
+    fetch('/api/maps-config')
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then(({ key }) => {
+        if (!key) throw new Error('Missing API key');
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&loading=async&callback=initPlaceFinder&v=weekly`;
+        script.async = true;
+        script.onerror = () => setStatus('Google Maps no pudo cargar. Comprueba la clave de API o el bloqueador de contenido del navegador.');
+        document.head.appendChild(script);
+      })
+      .catch(() => setStatus('Falta configurar GOOGLE_MAPS_API_KEY para activar el mapa y la búsqueda de Place ID.'));
+  });
 })();
