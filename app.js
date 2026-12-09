@@ -98,7 +98,7 @@
   // ---------- Estado y elementos ----------
   const $ = (id) => document.getElementById(id);
   const els = {
-    tabs: $('tabs'), fields: $('fields'), canvas: $('canvas'), empty: $('empty'),
+    tabs: $('tabs'), fields: $('fields') || document.createElement('div'), canvas: $('canvas'), empty: $('empty'),
     status: $('status'), fg: $('fg'), bg: $('bg'), size: $('size'), margin: $('margin'),
     ecl: $('ecl'), shape: $('shape'), transparent: $('transparent'),
     warn: $('contrastWarn'), shapeWarn: $('shapeWarn'), dlPng: $('dlPng'), dlSvg: $('dlSvg'), copy: $('copy'),
@@ -179,15 +179,9 @@
   }
 
   function opts() {
-    const clamp = (x, a, b, d) => { x = parseInt(x, 10); return isNaN(x) ? d : Math.min(b, Math.max(a, x)); };
     return {
-      fg: els.fg.value,
-      bg: els.bg.value,
-      size: clamp(els.size.value, 128, 2048, 512),
-      margin: clamp(els.margin.value, 0, 10, 4),
-      ecl: els.ecl.value,
-      shape: els.shape.value,
-      transparent: els.transparent.checked,
+      fg: '#000000', bg: '#ffffff', size: 512, margin: 4,
+      ecl: 'M', shape: 'square', transparent: false,
     };
   }
 
@@ -262,7 +256,7 @@
 
   function update() {
     const v = readFields();
-    const text = dynamicId ? dynamicUrl(dynamicId) : TYPES[current].build(v);
+    const text = dynamicId ? dynamicUrl(dynamicId) : els.dynamicUrl.value.trim();
     const o = opts();
 
     // aviso de contraste (solo con fondo opaco)
@@ -272,9 +266,6 @@
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       lowContrast = a >= b || ratio < 3;
     }
-    els.warn.hidden = !lowContrast;
-    els.shapeWarn.hidden = o.shape === 'square';
-
     if (!text) {
       qr = null;
       els.empty.hidden = false;
@@ -342,7 +333,7 @@
   function openDynamicEntry(entry, id = '') {
     const qrId = entry?.id || id;
     current = 'text'; dynamicId = entry?.id || null;
-    els.tabs.querySelectorAll('button').forEach((b) => {
+    els.tabs?.querySelectorAll('button').forEach((b) => {
       const on = b.dataset.type === 'text';
       b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
     });
@@ -507,7 +498,7 @@
   });
 
   // ---------- Eventos ----------
-  els.tabs.addEventListener('click', (e) => {
+  els.tabs?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-type]');
     if (!b || b.dataset.type === current) return;
     readFields();
@@ -531,7 +522,7 @@
     schedule();
   });
   [els.fg, els.bg, els.size, els.margin, els.ecl, els.shape, els.transparent]
-    .forEach((el) => el.addEventListener('input', schedule));
+    .filter(Boolean).forEach((el) => el.addEventListener('input', schedule));
 
   renderFields();
   els.dynamicPanel.hidden = current !== 'text';
