@@ -18,31 +18,9 @@
 
     <div class="layout">
       <section class="panel" aria-label="Configuración">
-        <nav class="tabs" id="tabs" aria-label="Tipo de contenido">
-          <button type="button" data-type="text" class="active" aria-selected="true">Texto / URL</button>
-          <button type="button" data-type="wifi" aria-selected="false">WiFi</button>
-          <button type="button" data-type="email" aria-selected="false">Email</button>
-          <button type="button" data-type="tel" aria-selected="false">Teléfono</button>
-          <button type="button" data-type="sms" aria-selected="false">SMS</button>
-          <button type="button" data-type="whatsapp" aria-selected="false">WhatsApp</button>
-          <button type="button" data-type="vcard" aria-selected="false">Contacto</button>
-        </nav>
-
         <div class="fields" id="fields"></div>
         <p class="hint" id="contrastWarn" hidden>El contraste puede dificultar la lectura del QR.</p>
         <p class="hint" id="shapeWarn" hidden>Los puntos redondeados pueden reducir la compatibilidad con algunos lectores.</p>
-        <details class="adv">
-          <summary>Personalizar QR</summary>
-          <div class="grid2">
-            <label>Color del QR<input id="fg" type="color" value="#000000"></label>
-            <label>Color de fondo<input id="bg" type="color" value="#ffffff"></label>
-            <label>Tamaño (px)<input id="size" type="number" min="128" max="2048" value="512"></label>
-            <label>Margen<input id="margin" type="number" min="0" max="10" value="4"></label>
-            <label>Corrección de errores<select id="ecl"><option value="M">Media</option><option value="L">Baja</option><option value="Q">Alta</option><option value="H">Máxima</option></select></label>
-            <label>Forma<select id="shape"><option value="square">Cuadrada</option><option value="round">Redondeada</option><option value="dot">Puntos</option></select></label>
-          </div>
-          <label class="check"><input id="transparent" type="checkbox"><span>Fondo transparente</span></label>
-        </details>
 
         <details class="placeFinder" id="placeFinder">
           <summary>Buscar Place ID de un comercio</summary>
