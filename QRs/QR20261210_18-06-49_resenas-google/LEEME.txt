@@ -1,0 +1,6 @@
+Lote de 20 QR dinámicos de tipo Reseñas Google.
+
+Los QR apuntan a https://qr-generator-swart-phi.vercel.app/r/<codigo> y están pendientes de activación.
+Impresión: abre Imprimir-20-QR.html e imprime en A4 a escala 100 %.
+Activación: en la aplicación, introduce la URL destino, el código impreso y guarda con la clave de administración.
+El CSV relaciona cada código con su URL permanente. Conserva este listado para activar los QR.
